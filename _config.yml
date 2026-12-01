@@ -44,43 +44,6 @@ navbar-links:
 # Remove this parameter if you don't want an image in the navbar
 avatar: "/img/avatar-icon.png"
 
-# If you want to have an image logo in the top-left corner instead of the title text,
-# then specify the following parameter
-title-img: "/img/coding.png"
-
-# --- Background colour/image options --- #
-
-# Personalize the colors in your website. Colour values can be any valid CSS colour
-
-#navbar-col: "#F5F5F5"
-#navbar-text-col: "#404040"
-#navbar-children-col: "#F5F5F5"
-#page-col: "#FFFFFF"
-#link-col: "#008AFF"
-#hover-col: "#0085A1"
-#footer-col: "#F5F5F5"
-#footer-text-col: "#777777"
-#footer-link-col: "#404040"
-
-navbar-col: "#424242"
-navbar-text-col: "#F5F5F5"
-navbar-children-col: "#424242"
-navbar-hover-col: "#9E9E9E"
-page-col: "#FFFFFF"
-link-col: "#757575"
-hover-col: "#000000"
-footer-col: "#424242"
-footer-text-col: "#F5F5F5"
-footer-link-col: "#616161"
-
-
-# Alternatively, the navbar, footer, and page background can be set to use background images
-# instead of colour
-
-# navbar-img: "/img/bgimage.png"
-# footer-img: "/img/bgimage.png"
-# page-img: "/img/bgimage.png"
-
 # --- Footer options --- #
 
 # Change all these values or delete the ones you don't want.
@@ -97,12 +60,12 @@ social-network-links:
   email: "kuosman@gmail.com"
   facebook: markokuos
   github: kuosman
-#  twitter: daattali
+#  twitter: yourname
 #  reddit: yourname
-#  google-plus: +DeanAttali
+#  google-plus: +yourname
   linkedin: marko-kuosmanen
 #  xing: yourname
-#  stackoverflow: "3943160/daattali"
+#  stackoverflow: "12345/yourname"
 #  snapchat: deanat78
   instagram: kuosman
 #  youtube: user/deanat78
@@ -120,7 +83,7 @@ share-links-active:
 
 # How to display the link to the website in the footer
 # Remove this if you don't want a link in the footer
-#url-pretty: "kuosman.github.io"  # eg. "deanattali.com/beautiful-jekyll"
+#url-pretty: "kuosman.github.io"  # eg. "example.github.io"
 
 # --- Web Statistics Section --- #
 
@@ -150,21 +113,10 @@ share-links-active:
 # To use Facebook Comments, fill in a Facebook App ID
 # fb_comment_id: ""
 
-# To use Staticman comments, fill in repository, branch, and endpoint
-staticman:
-  repository : # GitHub username/repository eg. "daattali/beautiful-jekyll"
-  branch     : master # If you're not using `master` branch, then you also need to update the `branch` parameter in `staticman.yml`
-  endpoint   : # URL of your own deployment, with a trailing slash (will fallback to a public GitLab instance) eg. https://<your-api>/v3/entry/github/
-  reCaptcha:
-    # reCaptcha for Staticman (OPTIONAL, but recommended for spam protection)
-    # If you use reCaptcha, you must also set these parameters in staticman.yml
-    siteKey  : # Use your own site key, you need to apply for one on Google
-    secret   : # ENCRYPT your password by going to https://staticman3.herokuapp.com/v3/encrypt/<your-site-secret>
-
 # To use Utterances comments: (1) fill in repository (make sure the repository is public), (2) Enable Issues in your repository, (3) Install the Utterances app in your repository https://github.com/apps/utterances
 # See more details about the parameters below at https://utteranc.es/
 utterances:
-  repository: # GitHub username/repository eg. "daattali/beautiful-jekyll"
+  repository: # GitHub username/repository eg. "owner/repository"
   issue-term: title   # Mapping between blog posts and GitHub issues
   theme: github-light # Utterances theme
   label: blog-comments # Label that will be assigned to GitHub Issues created by Utterances
@@ -194,7 +146,7 @@ timezone: "Europe/Helsinki"
 markdown: kramdown
 highlighter: rouge
 permalink: /:year-:month-:day-:title/
-paginate: 5
+paginate: 6
 
 kramdown:
   input: GFM
@@ -221,70 +173,18 @@ link-tags: true
 
 # Exclude these files from production site
 exclude:
-  - CHANGELOG.md
   - CNAME
   - Dockerfile
+  - docker-compose.yml
   - Gemfile
   - Gemfile.lock
   - LICENSE
   - README.md
   - Vagrantfile
-
-# prose.io config
-prose:
-  rooturl: '_posts'
-  media: 'img'
-  ignore:
-    - 404.html
-    - LICENSE
-    - feed.xml
-    - _config.yml
-    - /_layouts
-    - /_includes
-    - /css
-    - /img
-    - /js
-  metadata:
-    _posts:
-      - name: "layout"
-        field:
-          element: "hidden"
-          value: "post"
-      - name: "title"
-        field:
-          element: "text"
-          label: "Post title"
-          placeholder: "Title"
-          alterable: true
-      - name: "subtitle"
-        field:
-          element: "textarea"
-          label: "Subtitle"
-          placeholder: "A description of your post."
-          alterable: true
-      - name: "date"
-        field:
-          element: "text"
-          label: "Date"
-          help: "Enter date of post."
-          placeholder: "yyyy-mm-dd"
-          alterable: true
-      - name: "image"
-        field:
-          element: "text"
-          label: "Image"
-          help: "Add a thumbnail image to your post."
-          placeholder: "Thumbnail"
-          alterable: true
-      - name: "published"
-        field:
-          element: "checkbox"
-          label: "Publish"
-          help: "Check to publish post, uncheck to hide."
+  - node_modules
+  - vendor
 
 plugins:
   - jekyll-paginate
   - jekyll-sitemap
 
-# Beautiful Jekyll / Dean Attali
-# 2fc73a3a967e97599c9763d05e564189

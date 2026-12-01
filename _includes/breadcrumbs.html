@@ -1,0 +1,26 @@
+{%- comment -%}
+  Breadcrumb trail: Home > (menu group) > current page.
+  The menu group is found from navbar-links in _config.yml by matching the page address.
+  Pages and posts that are not in the menu get: Home > page title.
+{%- endcomment -%}
+{%- assign cur = page.url | replace: '.html', '' | split: '/' | join: '/' -%}
+{%- assign group_name = '' -%}
+{%- for link in site.navbar-links -%}
+  {%- if link[1].first -%}
+    {%- for childlink in link[1] -%}
+      {%- for parts in childlink -%}
+        {%- assign target = parts[1] | replace: '../', '' | split: '/' | join: '/' | prepend: '/' -%}
+        {%- if target == cur -%}{%- assign group_name = link[0] -%}{%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endfor -%}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="{{ '/' | relative_url }}">Home</a></li>
+    {%- if group_name != '' %}
+    <li>{{ group_name }}</li>
+    {%- endif %}
+    <li aria-current="page">{{ page.title }}</li>
+  </ol>
+</nav>

@@ -1,0 +1,3 @@
+# The image only needs the Gemfile, the site itself is mounted as a volume.
+*
+!Gemfile

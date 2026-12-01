@@ -1,0 +1,27 @@
+---
+layout: base
+---
+<section class="hero">
+  <div class="wrap hero-inner">
+    {% if site.avatar %}
+    <img class="hero-avatar" src="{{ site.avatar | relative_url }}" alt="" width="96" height="96">
+    {% endif %}
+    <div class="hero-text">
+      <p class="hero-hello">Hi, I'm</p>
+      <h1>{{ site.author.name }}</h1>
+      {% if page.subtitle %}<p class="hero-sub">{{ page.subtitle }}</p>{% endif %}
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ '/aboutme' | relative_url }}">About me</a>
+        <a class="btn" href="{{ '/tags' | relative_url }}">Browse tags</a>
+        {% if site.social-network-links.github %}
+        <a class="btn" href="https://github.com/{{ site.social-network-links.github }}">GitHub</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap section">
+  <h2 class="section-title">Latest posts</h2>
+  {{ content }}
+</div>

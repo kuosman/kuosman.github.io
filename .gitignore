@@ -7,3 +7,9 @@ _site
 .DS_Store
 Thumbs.db
 ehthumbs.db
+# ruby / jekyll
+Gemfile.lock
+vendor
+.bundle
+.jekyll-cache
+.jekyll-metadata

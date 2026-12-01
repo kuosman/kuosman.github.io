@@ -1,0 +1,48 @@
+# Content of the "About me" page. The page shows this data as a piece of JavaScript code.
+#
+# How to edit:
+#   - Change a value:  firstname: Marko
+#   - Add a new field: add a new "key: value" row under "profile" (the order is kept)
+#   - A list:          use a YAML list, every item becomes one row
+#   - A comment row:   a list item that starts with // is shown as a code comment
+#   - Numbers and true/false are shown without quotes, other values as strings
+#   - Values starting with http:// or https:// become links
+#
+# Remember to quote values that YAML could misread (dates, "yes", "no", ...).
+
+# Name of the file shown in the title bar of the code window
+filename: me.js
+
+# Name of the JavaScript variable
+variable: me
+
+# Language shown in the status bar of the code window
+language: JavaScript
+
+profile:
+  firstname: Marko
+  lastname: Kuosmanen
+  gender: male
+  birthday: "1980-11-14"
+  homepage: https://markokuosmanen.fi
+  github: https://github.com/kuosman
+  hobbies:
+    - walking
+    - cycling
+    - photography
+    - gym
+    - skiing
+  skills:
+    - Java
+    - JavaScript
+    - HTML
+    - CSS
+    - SCSS
+    - .NET
+    - PostgreSQL
+    - Microsoft SQL Server
+    - Oracle
+    - MySQL
+    - QGIS
+    - Oskari
+    - "// thousands more"

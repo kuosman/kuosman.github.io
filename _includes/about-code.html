@@ -1,0 +1,44 @@
+{%- comment -%}
+  Shows the data in _data/me.yml as highlighted JavaScript code.
+  Scalars: strings in quotes (http(s) values as links), numbers and true/false bare.
+  Lists: one row per item, items starting with // are comments.
+{%- endcomment -%}
+{%- capture nl %}
+{% endcapture -%}
+{%- assign me = site.data.me -%}
+<div class="code-window">
+<div class="code-window-bar"><span class="code-tab"><span class="code-tab-icon" aria-hidden="true">{}</span><span class="code-tab-name">{{ me.filename | default: 'me.js' | escape }}</span></span></div>
+<div class="highlight"><pre class="highlight" tabindex="0" aria-label="About me as JavaScript code"><code>
+{%- if me.variable -%}{%- assign varname = me.variable -%}{%- else -%}{%- assign varname = 'me' -%}{%- endif -%}
+<span class="line"><span class="k">const</span> <span class="nv">{{ varname | escape }}</span> <span class="o">=</span> <span class="p">{</span></span>{{ nl }}
+{%- for field in me.profile -%}
+{%- assign key = field[0] -%}
+{%- assign val = field[1] -%}
+{%- if val.first -%}
+<span class="line">{{ '  ' }}<span class="na">{{ key | escape }}</span><span class="p">:</span> <span class="p">[</span></span>{{ nl }}
+{%- for item in val -%}
+{%- assign start = item | slice: 0, 2 -%}
+{%- if start == '//' -%}
+<span class="line">{{ '    ' }}<span class="c1">{{ item | escape }}</span></span>{{ nl }}
+{%- else -%}
+<span class="line">{{ '    ' }}<span class="s1">'{{ item | replace: "'", "\\'" | escape }}'</span><span class="p">,</span></span>{{ nl }}
+{%- endif -%}
+{%- endfor -%}
+<span class="line">{{ '  ' }}<span class="p">],</span></span>{{ nl }}
+{%- else -%}
+{%- assign num = val | plus: 0 -%}
+<span class="line">{{ '  ' }}<span class="na">{{ key | escape }}</span><span class="p">:</span> {% if val == true or val == false -%}
+<span class="kc">{{ val }}</span>
+{%- elsif num == val -%}
+<span class="m">{{ val }}</span>
+{%- elsif val contains 'http://' or val contains 'https://' -%}
+<span class="s1">'<a href="{{ val | escape }}">{{ val | escape }}</a>'</span>
+{%- else -%}
+<span class="s1">'{{ val | replace: "'", "\\'" | escape }}'</span>
+{%- endif -%}
+<span class="p">,</span></span>{{ nl }}
+{%- endif -%}
+{%- endfor -%}
+<span class="line"><span class="p">};</span></span></code></pre></div>
+<div class="code-window-status" aria-hidden="true"><span>{{ me.language | default: 'JavaScript' | escape }}</span><span>UTF-8</span><span>LF</span></div>
+</div>

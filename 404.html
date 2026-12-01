@@ -3,11 +3,9 @@ layout: default
 title: 404 - Page not found
 permalink: /404.html
 ---
-
 <div class="text-center">
   <h1>Whoops, this page doesn't exist.</h1>
-  <h1>Move along. (404 error)</h1>
-  <br/>
-
-  <img src="{{ 'img/404-southpark.jpg' | relative_url }}" />
+  <p>Move along. (404 error)</p>
+  <p><a class="btn btn-primary" href="{{ '/' | relative_url }}">Back to front page</a></p>
+  <img class="rounded" src="{{ 'img/404-southpark.jpg' | relative_url }}" alt="" />
 </div>

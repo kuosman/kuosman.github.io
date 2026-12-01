@@ -1,0 +1,19 @@
+services:
+  jekyll:
+    build: .
+    ports:
+      - "4000:4000"     # site
+      - "35729:35729"   # livereload (browser refreshes when files change)
+    environment:
+      # github-metadata plugin needs the repository name (the container has no git remote access)
+      PAGES_REPO_NWO: kuosman/kuosman.github.io
+    volumes:
+      - .:/srv/jekyll
+    # The generated site is written inside the container (not to the Windows folder), which is much faster.
+    command: >
+      bundle exec jekyll serve
+      --host 0.0.0.0
+      --livereload
+      --force_polling
+      --config _config.yml,_config.dev.yml
+      --destination /tmp/_site

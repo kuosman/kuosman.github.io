@@ -3,6 +3,4 @@ layout: page
 title: About me
 subtitle:
 ---
-
-![Me](me.png)
-
+{% include about-code.html %}
