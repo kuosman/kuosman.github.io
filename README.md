@@ -38,7 +38,11 @@ Notes:
 - The Lego instruction PDFs are not in the repository. They are assets of the GitHub release `legot-pdf`
   and `pages/other/legot.md` links to them (`.../releases/download/legot-pdf/<file>.pdf`).
   To add one: `gh release upload legot-pdf <file>.pdf`.
+- The "About me" page is generated from `_data/me.yml` and shown as code. Edit the YAML file, not the page
+  (the instructions are at the top of the file).
 - Page front matter options: `wide: true` (wide content area), `css-class: cards-table` (tables turn into cards on mobile),
   `lang: fi` (page language).
+- The browser tab title is `<site title> - <page title>` and the breadcrumbs are built from the page address and
+  the menu in `_config.yml`, so a new menu item gets both without extra work.
 - Big files (over 50 MB) do not belong in git. Attach them to a GitHub release and link to the release asset,
   see the post "GitHub release as file storage".
